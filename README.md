@@ -98,7 +98,7 @@ Others
 | Python        | Core application            |
 | Tesseract OCR | Text extraction from images |
 | PyMuPDF       | Native PDF text extraction  |
-| Groq          | LLM inference               |
+| Groq          | LLM inference (`openai/gpt-oss-20b`) |
 | Pydantic      | Structured data validation  |
 | Pandas        | Data processing             |
 | OpenPyXL      | Excel generation            |
@@ -124,13 +124,7 @@ pip install -r requirements.txt
 
 Tesseract is required for scanned PDFs and image-based receipts.
 
-After installation, configure the executable path in `loader.py`:
-
-```python
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
-```
+On Windows, `loader.py` automatically falls back to `C:\Program Files\Tesseract-OCR\tesseract.exe` if `tesseract` is not on `PATH`.
 
 ### 4. Configure the Groq API key
 
@@ -201,6 +195,7 @@ ocr-llm-extractor/
 │   └── Single-file entry point
 │
 ├── requirements.txt
+├── SKILL.md
 └── README.md
 ```
 
