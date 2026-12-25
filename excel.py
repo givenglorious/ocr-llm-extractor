@@ -16,7 +16,7 @@ def file_to_excel(results: list, output_path: str = "hasil_ekstraksi.xlsx"):
 
     df = pd.DataFrame(rows)
     
-    df.to_excel(output_path)
+    df.to_excel(output_path, index=False)
     print(f"Done {output_path}")
     
     
