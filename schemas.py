@@ -20,7 +20,7 @@ class FoodShop(BaseModel):
 
 if __name__ == "__main__":
     external_data = {
-        "nama_toko": "PT. Memex",
+        "nama_toko": "Warung Maju",
         "nama_pelanggan": "John Doe",
         "no_telepon": "08123456789",
         "tanggal": "2019-06-01",

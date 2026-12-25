@@ -49,7 +49,7 @@ if __name__ == "__main__":
     
 
     sample_text = """
-    PT. Memex
+    Warung Maju
     Telp: 08123456789
     Tanggal: 01/06/2019 12:22
     
