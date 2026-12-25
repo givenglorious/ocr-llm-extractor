@@ -1,6 +1,13 @@
+import os
+import shutil
 import pymupdf
 import pytesseract
-from  PIL import Image
+from PIL import Image
+
+if not shutil.which("tesseract"):
+    _win_tesseract = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    if os.path.exists(_win_tesseract):
+        pytesseract.pytesseract.tesseract_cmd = _win_tesseract
 
 
 class DataLoader: #Pascal Code

@@ -1,8 +1,6 @@
-
 from pipeline import extract_food_shop
-from loader import DataLoader  
-from schemas import FoodShop 
-from pydantic import BaseModel
+from loader import DataLoader
+from schemas import FoodShop
 
 def process_receipt_file(file_path: str) -> FoodShop:
     loader = DataLoader(file_path)
@@ -20,6 +18,6 @@ def print_food_shop_data(food_shop: FoodShop):
         print(f"  - {item.name}: {item.quantity} x {item.price} = Rp.{item.quantity * item.price:,.2f}",end="\n")
         
 if __name__ == "__main__":
-    file_path = "data/sbtd2.jpeg",  
+    file_path = "data/sbtd2.jpeg"
     food_shop_data = process_receipt_file(file_path)
     print_food_shop_data(food_shop_data)

@@ -5,15 +5,20 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+MODEL = "openai/gpt-oss-20b"
+
 class GroqClient:
     def __init__(self):
-        self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))  # Replace with your actual API key (https://platform.groq.ai/account/api-keys,don't worry its free)
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:
+            raise ValueError("GROQ_API_KEY is not set.")
+        self.client = Groq(api_key=api_key)
 
 def extract_food_shop(text: str) -> FoodShop:
     client = GroqClient().client
-    response =  client.chat.completions.create(
-        model="llama-3.3-70b-versatile",         
-        max_tokens=1024,
+    response = client.chat.completions.create(
+        model=MODEL,
+        max_completion_tokens=2048,
         tools=[
             {
                 "type": "function",
@@ -24,21 +29,20 @@ def extract_food_shop(text: str) -> FoodShop:
                 }
             }
         ],
-        tool_choice={"type": "function", 
+        tool_choice={"type": "function",
                      "function": {"name": "extract_food_shop_data"}
                      },
-        
         messages=[
-            {"role": "user", 
+            {"role": "user",
              "content": f"Extract data from this receipt:\n\n{text}"
             }
         ]
     )
-    tool_call = response.choices[0].message.tool_calls[0]
-    args_dict = json.loads(tool_call.function.arguments)
-    result = FoodShop(**args_dict)
-    
-    return result
+    tool_calls = response.choices[0].message.tool_calls
+    if not tool_calls:
+        raise ValueError("LLM did not return a tool call for receipt extraction.")
+    args_dict = json.loads(tool_calls[0].function.arguments)
+    return FoodShop(**args_dict)
 
 
 if __name__ == "__main__":
