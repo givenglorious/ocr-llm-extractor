@@ -33,6 +33,9 @@ def extract_food_shop(text: str) -> FoodShop:
                      "function": {"name": "extract_food_shop_data"}
                      },
         messages=[
+            {"role": "system",
+             "content": "Extract receipt data using the exact tool schema keys. Each item in daftar_menu MUST have exactly: name (str), price (int unit price), quantity (int), kategori (str, e.g. Food, Beverage, Electronics, Stationery, Others). Use tanggal in YYYY-MM-DD format."
+            },
             {"role": "user",
              "content": f"Extract data from this receipt:\n\n{text}"
             }
